@@ -1,0 +1,42 @@
+# Single source of truth for the device. Every value below either comes from a cited
+# source or is a team design choice. Anything marked VERIFY must be checked on the real board
+# (tools/validate_recording.py and tools/calibrate_imu.py measure it).
+# After editing: python -m falldet.cli train  (retrains + regenerates firmware/generated/*)
+
+[imu]
+part = "ST LSM6DS3TR-C"            # on-board the Seeed XIAO nRF52840 Sense, Seeed/DigiKey 102010469 (ordered)
+odr_hz = 52.0                      # LSM6DS3-family ODR options include 12.5/26/52/104 Hz; 52 = team plan. VERIFY measured rate.
+accel_fs_g = 16                    # full-scale setting
+accel_sens_g_per_lsb = 0.000488    # datasheet: 0.488 mg/LSB at +-16 g
+gyro_fs_dps = 2000
+gyro_sens_dps_per_lsb = 0.070      # datasheet: 70 mdps/LSB at +-2000 dps (NOT 2000/32768)
+# Axis mapping from IMU frame to the band frame. Features are rotation-invariant, so this only
+# matters for logging/plots; leave identity unless you need consistent axes across boards.
+axis_map = [0, 1, 2]
+axis_sign = [1, 1, 1]
+
+[ppg]
+module = "DFRobot SEN0518 Gravity: MAX30102"  # ordered. Onboard MCU computes HR/SpO2; I2C 0x57, 3.3/5 V, <15 mA;
+                                   # library DFRobot_BloodOxygen_S (per DFRobot wiki). VERIFY update rate on arrival.
+used_in_decision = false           # no validated evidence yet; HR is logged and attached to alerts only
+
+[pipeline]
+window_s = 4.0
+hop_s = 0.5
+persistence_k = 3                  # alarm requires k consecutive windows >= threshold
+refractory_s = 10.0
+cancel_window_s = 15.0             # team target (design review)
+fa_budget_per_h = 5.0              # operating point: threshold s.t. out-of-fold FA/h on SCRIPTED fall-like ADL (WEDA) <= this
+
+[confirm]                          # post-event stillness confirmation. Disabled until calibrated on OWN recordings
+enabled = false                    # (FullBody/WEDA contain no post-fall lying, so it cannot be calibrated now)
+window_s = 10.0
+gyro_still_rad_s = nan
+acc_dev_still_g = nan
+min_still_fraction = nan
+
+[model]
+n_estimators = 300
+num_leaves = 31
+learning_rate = 0.05
+seed = 0

@@ -1,0 +1,44 @@
+{
+  "threshold_raw": 0.7099923793610747,
+  "budget_scripted_fa_per_h": 5.0,
+  "oof": {
+    "weda": {
+      "sens": 0.9085714285714286,
+      "nfall": 350,
+      "fa": 6,
+      "hours": 1.5875,
+      "fa_h": 3.7795275590551185,
+      "recs_alarmed": 6,
+      "recs_neg": 612
+    },
+    "weda_elder_adl": {
+      "sens": NaN,
+      "nfall": 0,
+      "fa": 1,
+      "hours": 0.3090277777777778,
+      "fa_h": 3.235955056179775,
+      "recs_alarmed": 1,
+      "recs_neg": 155
+    },
+    "fullbody_adl_L": {
+      "fa": 8,
+      "hours": 11.09736111111111,
+      "fa_h": 0.7208921039786736,
+      "recs_alarmed": 8,
+      "recs_neg": 59
+    },
+    "fullbody_adl_R": {
+      "fa": 11,
+      "hours": 11.09736111111111,
+      "fa_h": 0.9912266429706762,
+      "recs_alarmed": 11,
+      "recs_neg": 59
+    }
+  },
+  "model": {
+    "trees": 300,
+    "internal_nodes": 9000,
+    "leaves": 9300,
+    "array_bytes": 127800
+  }
+}
